@@ -478,11 +478,14 @@ footer{
 </main>
 
 <script>
-function openInvitation(){
+function openInvitation(){by
  document.getElementById('cover').classList.add('hidden');
  document.getElementById('invitation').classList.remove('hidden');
  window.scrollTo(0,0);
-}
+
+ const music = document.getElementById('weddingMusic');
+ music.play().catch(error => console.log(error));
+ }
 
 const targetDate=new Date('2027-01-07T08:00:00+07:00').getTime();
 
@@ -547,8 +550,30 @@ document.querySelectorAll('section').forEach(section=>{
  section.classList.add('fade');
  observer.observe(section);
 });
+
+function toggleMusic(){
+  const music = document.getElementById('weddingMusic');
+
+  if(music.paused){
+    music.play();
+    document.getElementById('musicToggle').innerHTML = '♫';
+  } else {
+    music.pause();
+    document.getElementById('musicToggle').innerHTML = '♪';
+  }
+}
 </script>
 
-</body>
+<audio id="weddingMusic" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle"
+  onclick="toggleMusic()"
+  style="position:fixed;bottom:25px;right:20px;z-index:9999;
+  background:#c5a46d;color:#10251c;border:0;border-radius:50%;
+  width:48px;height:48px;font-size:22px;cursor:pointer;">
+  ♫
+</button></body>
 </html>
 
